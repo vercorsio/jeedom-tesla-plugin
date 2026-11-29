@@ -1,3 +1,11 @@
+<a name="v3.5.0-beta.XXX.YYY"></a>
+
+# 3.5.0-beta.XXX.YYY
+
+### Correctifs
+
+ - **Faux trajets** (Tracking) : un déplacement de quelques mètres entre deux relevés espacés (par exemple en débranchant la voiture) ne transforme plus le stationnement qui précède en trajet : il faut maintenant au moins 200 m. Le 29 novembre, un stationnement de 2 h 44 était devenu un trajet de 0,02 km. Les journées déjà enregistrées se corrigent avec le bouton ↻.
+
 <a name="v3.5.0-beta.174.350"></a>
 
 # 3.5.0-beta.174.350
