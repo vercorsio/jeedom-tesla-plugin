@@ -728,7 +728,7 @@ Les commandes marquées _(si équipé)_ ne sont créées que pour les véhicules
 | Commande | Description |
 | --- | --- |
 | **Contrôler le suivi de l'autonomie** | Démarre ou arrête le tracking. Valeurs : `Arrêter`, `Démarrer`, `Permuter`, `Accélérer` (repasser en mode NORMAL), `Ralentir` (passer en mode SOMMEIL). |
-| **Contrôler le tracking** | Bouton du widget pour le tracking. Si la **Gestion Automatique** du démon est activée, il accélère ou ralentit le tracking ; sinon il le démarre ou l'arrête. |
+| **Contrôler le tracking** | Bouton du widget pour le tracking. Si la **Gestion Automatique** du démon est activée, il accélère ou ralentit le tracking ; sinon il le démarre ou l'arrête. Dans un scénario : `Arrêter`, `Démarrer`, `Suivi rapide` ou `Suivi ralenti`. Le mode du suivi (`NORMAL`, `PARKING_DAY`, `PARKING_NIGHT`, `DATA`, `REACHED` quand le plafond mensuel est atteint, `OFF` quand il est arrêté) est dans **Info mode du tracking**. |
 | **Calculer la distance** | Choisit un favori. La distance entre la voiture et ce favori est alors remontée dans **Info distance**. |
 | **Rafraichir** | Met à jour la tuile (clic sur l'icône). |
 | **Réveiller** | Force le réveil de la voiture (par défaut 3 tentatives espacées de 5s, [configurable](#autres-parametres)). Met à jour **Info réveillée**. Inutile avant une commande d'action : le plugin réveille automatiquement la voiture si nécessaire. |
