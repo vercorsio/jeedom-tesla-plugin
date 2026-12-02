@@ -8,6 +8,10 @@
    - la **période du SOMMEIL NUIT** affichait 0:00 → 0:00 quand elle n'avait jamais été modifiée ; elle affiche maintenant la période réellement appliquée (23:00 → 5:00 par défaut) ;
    - la **distance pour scinder un trajet** est maintenant vraiment en mètres : la valeur était lue en millièmes de mile (500 correspondait à 805 m). La valeur par défaut passe à 800 m et une valeur déjà enregistrée est convertie à la mise à jour : les trajets sont scindés comme avant ;
    - les textes d'aide sont corrigés : quand le suivi est arrêté, la synchronisation horaire interroge encore la voiture ; espacer les appels au parking ne la fait pas passer en veille plus tôt ; le suivi ne réveille pas la voiture, seules les commandes du plugin le font.
+ - **Configuration du plugin, Connexion** :
+   - le jeton d'accès n'est plus rafraîchi deux fois de suite quand il expire pendant que la voiture dort ;
+   - les dates d'expiration et de rafraîchissement du jeton s'affichent dans la langue de Jeedom, et les intitulés des jetons sont clarifiés ;
+   - les textes sont corrigés et traduits : la déconnexion efface les jetons du plugin mais ne les révoque pas chez Tesla (supprimez l'application tierce sur tesla.com), et la consolidation des données corrige les indicateurs des parkings et des trajets, elle ne supprime rien.
  - **Faux trajets** (Tracking) : un déplacement de quelques mètres entre deux relevés espacés (par exemple en débranchant la voiture) ne transforme plus le stationnement qui précède en trajet : il faut maintenant au moins 200 m. Le 29 novembre, un stationnement de 2 h 44 était devenu un trajet de 0,02 km. Les journées déjà enregistrées se corrigent avec le bouton ↻.
  - **Contrôler le tracking** dans un scénario : ses choix sont maintenant `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti`. Il proposait les modes du suivi (`Normal`, `Parking jour`…), et n'importe lequel arrêtait le suivi. Sauvegardez l'équipement après la mise à jour, puis vérifiez les scénarios qui utilisent cette action.
 

@@ -157,7 +157,7 @@ Le diagramme ci-dessous provient de la documentation du [Serveur Proxy](https://
 
 ## Déconnexion
 
-Une fois connecté, le plugin affiche un bouton de déconnexion. Les jetons d'accès sont alors révoqués auprès des serveurs Tesla et le plugin n'est plus fonctionnel. Pour vous reconnecter, il faudra à nouveau [connecter le plugin](#connecter-plugin).
+Une fois connecté, le plugin affiche un bouton de déconnexion. Il efface alors ses jetons d'accès et de rafraîchissement, arrête le suivi d'autonomie et n'est plus fonctionnel. Ces jetons restent valables chez Tesla : pour retirer vraiment l'accès, supprimez « Jeedom Tesla Plugin » de la liste des applications tierces de votre compte tesla.com. Pour vous reconnecter, il faudra à nouveau [connecter le plugin](#connecter-plugin).
 
 ## Essayer sans Tesla {#tesla-virtuelles}
 
@@ -218,7 +218,7 @@ Après rechargement de la page, un sous-menu "Tesla" apparaît dans le menu "Acc
 | --- | --- |
 | **Intervalles et périodes** | Intervalles entre deux appels selon le mode du tracking, temps d'attente au parking et période du SOMMEIL NUIT. Voir [Modes et consommation](#tracking-modes). **Rétablir les valeurs par défaut** remet ces réglages à leur valeur d'origine. |
 | **Scinder un trajet en deux** | Quand la voiture traverse une zone sans réseau (parking souterrain, ...) puis se gare, elle peut réapparaître alors qu'elle roule déjà. Le tracking coupe alors le trajet en deux si la durée entre deux mesures successives dépasse la valeur configurée (5 min par défaut) _et_ si la distance parcourue est comprise entre 200 m et la distance configurée (800 m par défaut). |
-| **Consolidation des données** | Supprime de la base les points et parkings orphelins. |
+| **Consolidation des données** | Corrige les indicateurs des parkings (favori, recharge) et passe en « inconnu » les trajets au statut indéterminé. |
 
 ## Configuration du véhicule {#configuration-vehicule}
 
