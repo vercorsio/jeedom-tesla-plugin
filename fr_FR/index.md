@@ -217,7 +217,7 @@ Après rechargement de la page, un sous-menu "Tesla" apparaît dans le menu "Acc
 | Paramètre | Description |
 | --- | --- |
 | **Intervalles et périodes** | Intervalles entre deux appels selon le mode du tracking, temps d'attente au parking et période du SOMMEIL NUIT. Voir [Modes et consommation](#tracking-modes). **Rétablir les valeurs par défaut** remet ces réglages à leur valeur d'origine. |
-| **Scinder un trajet en deux** | Quand la voiture traverse une zone sans réseau (parking souterrain, ...) puis se gare, elle peut réapparaître alors qu'elle roule déjà. Le tracking coupe alors le trajet en deux si la durée _et_ la distance entre deux mesures successives dépassent les valeurs configurées. |
+| **Scinder un trajet en deux** | Quand la voiture traverse une zone sans réseau (parking souterrain, ...) puis se gare, elle peut réapparaître alors qu'elle roule déjà. Le tracking coupe alors le trajet en deux si la durée entre deux mesures successives dépasse la valeur configurée (5 min par défaut) _et_ si la distance parcourue est comprise entre 200 m et la distance configurée (800 m par défaut). |
 | **Consolidation des données** | Supprime de la base les points et parkings orphelins. |
 
 ## Configuration du véhicule {#configuration-vehicule}
@@ -402,7 +402,7 @@ Quand la voiture est éveillée sans rouler (au parking ou en charge), le tracki
 
 > **Notes**
 >
-> - La voiture décide seule de se mettre en veille, après 15 à 20 minutes sans sollicitation : le plugin ne peut pas le lui demander. Elle en sort quand elle est ouverte, conduite, mise en charge, sollicitée par une application (y compris l'app officielle Tesla ou le widget iOS), ou pour des besoins internes (températures extrêmes, mise à jour, ...).
+> - La voiture décide seule de se mettre en veille, après 15 à 20 minutes sans sollicitation : le plugin ne peut pas le lui demander. Garée, elle reste parfois éveillée plusieurs heures (froid, recharge programmée...) : espacer davantage les appels ne l'endort pas plus tôt. Elle en sort quand elle est ouverte, conduite, mise en charge, sollicitée par une application (y compris l'app officielle Tesla ou le widget iOS), ou pour des besoins internes (températures extrêmes, mise à jour, ...).
 > - En mode SOMMEIL, un début de charge est détecté en moins d'une minute grâce aux données en cache, si votre voiture les fournit. Pour un départ, la voiture n'envoie pas toujours ses données à Tesla au déverrouillage : un départ entre deux appels peut ne pas être détecté, et on peut "perdre" jusqu'à 14 minutes de trajet. Un clic sur l'icône orange du tracking le remet manuellement en mode NORMAL.
 > - Activer le tracking en continu peut entraîner une consommation d'énergie non souhaitée.
 
