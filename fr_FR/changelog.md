@@ -5,6 +5,12 @@
 ### Améliorations
 
  - **Planifier** : voiture endormie ou hors ligne, la fenêtre affiche maintenant les dernières planifications relevées par le suivi, avec leur date, au lieu d'une fenêtre vide. Le bouton **Réveiller pour modifier** les rend modifiables. Voiture en ligne, l'ouverture de la fenêtre reprend le relevé du suivi s'il a moins de 2 minutes, sans nouveau relevé payant.
+ - **Planifier** :
+   - avec plusieurs voitures, un bouton **+ Ajouter pour …** par voiture en ligne : les nouvelles planifications allaient toujours à la première voiture ;
+   - sans planification à montrer, la carte se centre sur la dernière position connue de la voiture, au lieu de toute la France ;
+   - une nouvelle recharge se termine à 7h00 par défaut (au lieu d'aucune heure), un nouveau préconditionnement est prévu pour 7h30 ;
+   - un échec d'enregistrement ou de suppression affiche sa raison, et n'est plus pris pour un succès ;
+   - la fenêtre est traduite dans les langues de Jeedom.
 
 ### Correctifs
 

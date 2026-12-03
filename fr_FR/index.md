@@ -527,7 +527,7 @@ Chaque plage est affichée sous forme de carte, et son lieu apparaît sur la car
 - déplacer son marqueur sur la carte pour changer le lieu où elle s'applique ;
 - la supprimer (après confirmation).
 
-Le bouton **+ Ajouter**, à droite de chaque titre, ajoute une nouvelle plage.
+Le bouton **+ Ajouter**, à droite de chaque titre, ajoute une nouvelle plage (une recharge se termine à 7h00 par défaut, un préconditionnement est prévu pour 7h30). Avec plusieurs voitures, un bouton **+ Ajouter pour …** par voiture en ligne.
 
 > **Note**
 >
