@@ -67,7 +67,7 @@ Depuis votre compte Tesla, créez un compte "API Fleet" sur [https://developer.t
 
 > Si votre utilisation dépasse 10€ par mois (qui sont déduits des factures mensuelles) et que vous n'avez pas renseigné de moyen de paiement, Tesla se réserve le droit de désactiver votre compte.
 >
-> Le plugin permet de limiter l'usage de l'API pour qu'elle ne dépasse pas une certaine somme (voir [Coût mensuel](#parametres-couts)). Si vous indiquez 10€, le plugin ne contactera plus les serveurs Tesla jusqu'à la fin du mois.
+> Le plugin permet de limiter l'usage de l'API pour qu'elle ne dépasse pas une certaine somme (voir [Coût mensuel](#parametres-couts)). Si vous indiquez 10€, le plugin ne fera plus d'appel payant jusqu'à la fin du mois.
 
 <img src="../images/Fleet_Create4.png" alt="cnx"  style="border-radius:8px;"/>
 
@@ -201,7 +201,7 @@ Après rechargement de la page, un sous-menu "Tesla" apparaît dans le menu "Acc
 | --- | --- |
 | **Coût du kWh** et **devise** | Prix du kWh (`0.14` par défaut) et devise associée. Sert à estimer le coût d'une charge, le prix pour parcourir 100km et le nombre de km parcourus avec 1 euro. |
 | **Coût mensuel** (API Fleet) | Le montant maximal que vous acceptez que Tesla facture chaque mois pour l'usage de ses serveurs. Quand le coût estimé atteint ce seuil, **Info seuil mensuel atteint** passe à `1` et le plugin ne fait plus aucun appel payant jusqu'à la fin du mois : il continue seulement de vérifier l'état de la voiture (en ligne ou en veille), un appel gratuit. Voir aussi la fenêtre [Fleet API](#fleet-api). |
-| **Encours estimé** | L'encours du mois relevé sur votre [Dashboard Tesla](https://developer.tesla.com/fr_FR/dashboard), à une date et une heure données. Le coût estimé part de cet encours et ignore les appels enregistrés avant cette date. **Effacer l'encours** le remet à zéro. |
+| **Encours estimé** | L'encours du mois relevé sur votre [Dashboard Tesla](https://developer.tesla.com/fr_FR/dashboard), à une date et une heure données. Pour ce mois-là, le coût estimé part de cet encours et ignore les appels enregistrés avant cette date et cette heure. **Effacer l'encours** le remet à zéro. |
 
 #### Carte et affichage {#parametres-carte}
 

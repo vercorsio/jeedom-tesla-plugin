@@ -8,10 +8,15 @@
    - la **période du SOMMEIL NUIT** affichait 0:00 → 0:00 quand elle n'avait jamais été modifiée ; elle affiche maintenant la période réellement appliquée (23:00 → 5:00 par défaut) ;
    - la **distance pour scinder un trajet** est maintenant vraiment en mètres : la valeur était lue en millièmes de mile (500 correspondait à 805 m). La valeur par défaut passe à 800 m et une valeur déjà enregistrée est convertie à la mise à jour : les trajets sont scindés comme avant ;
    - les textes d'aide sont corrigés : quand le suivi est arrêté, la synchronisation horaire interroge encore la voiture ; espacer les appels au parking ne la fait pas passer en veille plus tôt ; le suivi ne réveille pas la voiture, seules les commandes du plugin le font.
+ - **Configuration du plugin, Paramétrage** :
+   - l'**encours estimé** ne compte plus que pour son mois : il s'ajoutait au coût de tous les mois, et pouvait faire atteindre le seuil mensuel à tort. Les appels du jour de l'encours enregistrés avant son heure sont maintenant ignorés aussi ;
+   - l'**estimation du coût mensuel** sous « Activer le tracking » était deux fois trop basse (1 $ les 500 appels) et comptait 10 appels par heure à l'arrêt : elle compte maintenant environ 35 appels par jour à l'arrêt ;
+   - les textes sont corrigés et traduits : le « Coût mensuel » est le seuil du plugin, pas une limite chez Tesla, et le crédit mensuel de Tesla est de 10 $.
  - **Configuration du plugin, Connexion** :
    - le jeton d'accès n'est plus rafraîchi deux fois de suite quand il expire pendant que la voiture dort ;
    - les dates d'expiration et de rafraîchissement du jeton s'affichent dans la langue de Jeedom, et les intitulés des jetons sont clarifiés ;
    - les textes sont corrigés et traduits : la déconnexion efface les jetons du plugin mais ne les révoque pas chez Tesla (supprimez l'application tierce sur tesla.com), et la consolidation des données corrige les indicateurs des parkings et des trajets, elle ne supprime rien.
+ - **Énergie ajoutée** (Tracking) : quand le compteur d'énergie de la voiture repart de 0 au début d'une recharge, l'énergie ajoutée n'est plus négative. Une recharge où ce compteur a été remis à 0 en cours de route affiche maintenant l'énergie comptée par la voiture au lieu de l'estimation par l'autonomie gagnée. Les journées déjà enregistrées se corrigent avec le bouton ↻.
  - **Faux trajets** (Tracking) : un déplacement de quelques mètres entre deux relevés espacés (par exemple en débranchant la voiture) ne transforme plus le stationnement qui précède en trajet : il faut maintenant au moins 200 m. Le 29 novembre, un stationnement de 2 h 44 était devenu un trajet de 0,02 km. Les journées déjà enregistrées se corrigent avec le bouton ↻.
  - **Contrôler le tracking** dans un scénario : ses choix sont maintenant `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti`. Il proposait les modes du suivi (`Normal`, `Parking jour`…), et n'importe lequel arrêtait le suivi. Sauvegardez l'équipement après la mise à jour, puis vérifiez les scénarios qui utilisent cette action.
 
