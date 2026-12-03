@@ -11,6 +11,7 @@
    - une nouvelle recharge se termine à 7h00 par défaut (au lieu d'aucune heure), un nouveau préconditionnement est prévu pour 7h30 ;
    - un échec d'enregistrement ou de suppression affiche sa raison, et n'est plus pris pour un succès ;
    - la fenêtre est traduite dans les langues de Jeedom.
+ - **Aide et Dépannage** : textes revus et corrigés. Le Dépannage explique maintenant le seuil mensuel atteint, une commande refusée, une voiture qui reste éveillée au parking et des planifications non modifiables ; la fiche sur l'usage CPU disparaît (le démon est déjà relancé toutes les 4 h).
 
 ### Correctifs
 
