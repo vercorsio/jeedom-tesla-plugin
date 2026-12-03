@@ -4,34 +4,25 @@
 
 ### Améliorations
 
- - **Planifier** : voiture endormie ou hors ligne, la fenêtre affiche maintenant les dernières planifications relevées par le suivi, avec leur date, au lieu d'une fenêtre vide. Le bouton **Réveiller pour modifier** les rend modifiables. Voiture en ligne, l'ouverture de la fenêtre reprend le relevé du suivi s'il a moins de 2 minutes, sans nouveau relevé payant.
  - **Planifier** :
-   - avec plusieurs voitures, un bouton **+ Ajouter pour …** par voiture en ligne : les nouvelles planifications allaient toujours à la première voiture ;
-   - sans planification à montrer, la carte se centre sur la dernière position connue de la voiture, au lieu de toute la France ;
-   - une nouvelle recharge se termine à 7h00 par défaut (au lieu d'aucune heure), un nouveau préconditionnement est prévu pour 7h30 ;
-   - un échec d'enregistrement ou de suppression affiche sa raison, et n'est plus pris pour un succès ;
-   - la fenêtre est traduite dans les langues de Jeedom.
- - **Aide et Dépannage** : textes revus et corrigés. Le Dépannage explique maintenant le seuil mensuel atteint, une commande refusée, une voiture qui reste éveillée au parking et des planifications non modifiables ; la fiche sur l'usage CPU disparaît (le démon est déjà relancé toutes les 4 h).
- - **Fleet API** : les graphiques passent de Highcharts (fourni par Jeedom, sous licence payante pour un usage commercial) à Apache ECharts, comme le Tracking. Les mois et les montants suivent la langue de Jeedom (« décembre 2026 », « 0,42 € »). Le graphique d'une journée affiche son coût cumulé avec 2 décimales, sans le seuil mensuel qui l'écrasait, et ne masque plus les heures d'un autre mois que le mois en cours. L'encours d'un mois passé n'est plus affiché.
+   - voiture endormie ou hors ligne, la fenêtre affiche les dernières planifications connues, avec leur date, au lieu d'une fenêtre vide. **Réveiller pour modifier** les rend modifiables ;
+   - à l'ouverture, plus de relevé payant si le suivi vient de relever la voiture ;
+   - avec plusieurs voitures, un bouton **+ Ajouter** par voiture (tout allait à la première) ;
+   - carte centrée sur la voiture, nouvelles plages à 7h00 (recharge) et 7h30 (préconditionnement), erreurs d'enregistrement affichées, fenêtre traduite.
+ - **Fleet API** : graphiques sur Apache ECharts, comme le Tracking. Mois et montants dans la langue de Jeedom, graphique d'une journée lisible.
+ - **Aide et Dépannage** : textes revus, et nouvelles fiches : seuil mensuel atteint, commande refusée, voiture qui reste éveillée au parking, planifications non modifiables.
 
 ### Correctifs
 
- - **Configuration du plugin, Suivi d'autonomie** :
-   - la **période du SOMMEIL NUIT** affichait 0:00 → 0:00 quand elle n'avait jamais été modifiée ; elle affiche maintenant la période réellement appliquée (23:00 → 5:00 par défaut) ;
-   - la **distance pour scinder un trajet** est maintenant vraiment en mètres : la valeur était lue en millièmes de mile (500 correspondait à 805 m). La valeur par défaut passe à 800 m et une valeur déjà enregistrée est convertie à la mise à jour : les trajets sont scindés comme avant ;
-   - les textes d'aide sont corrigés : quand le suivi est arrêté, la synchronisation horaire interroge encore la voiture ; espacer les appels au parking ne la fait pas passer en veille plus tôt ; le suivi ne réveille pas la voiture, seules les commandes du plugin le font.
- - **Configuration du plugin, Paramétrage** :
-   - l'**encours estimé** ne compte plus que pour son mois : il s'ajoutait au coût de tous les mois, et pouvait faire atteindre le seuil mensuel à tort. Les appels du jour de l'encours enregistrés avant son heure sont maintenant ignorés aussi ;
-   - l'**estimation du coût mensuel** sous « Activer le tracking » était deux fois trop basse (1 € les 500 appels) et comptait 10 appels par heure à l'arrêt : elle compte maintenant environ 35 appels par jour à l'arrêt ;
-   - les textes sont corrigés et traduits : le « Coût mensuel » est le seuil du plugin, pas une limite chez Tesla.
- - **Configuration du plugin, Connexion** :
-   - le bandeau du coût de l'API passe en alerte dès que le seuil mensuel est atteint (c'est là que le plugin bloque), affiche les montants dans la langue de Jeedom, et explique ce qui se passe : le suivi de l'état continue, sans relevé payant ni commande (il annonçait à tort un démon arrêté) ;
-   - le jeton d'accès n'est plus rafraîchi deux fois de suite quand il expire pendant que la voiture dort ;
-   - les dates d'expiration et de rafraîchissement du jeton s'affichent dans la langue de Jeedom, et les intitulés des jetons sont clarifiés ;
-   - les textes sont corrigés et traduits : la déconnexion efface les jetons du plugin mais ne les révoque pas chez Tesla (supprimez l'application tierce sur tesla.com), et la consolidation des données corrige les indicateurs des parkings et des trajets, elle ne supprime rien.
- - **Énergie ajoutée** (Tracking) : quand le compteur d'énergie de la voiture repart de 0 au début d'une recharge, l'énergie ajoutée n'est plus négative. Une recharge où ce compteur a été remis à 0 en cours de route affiche maintenant l'énergie comptée par la voiture au lieu de l'estimation par l'autonomie gagnée. Les journées déjà enregistrées se corrigent avec le bouton ↻.
- - **Faux trajets** (Tracking) : un déplacement de quelques mètres entre deux relevés espacés (par exemple en débranchant la voiture) ne transforme plus le stationnement qui précède en trajet : il faut maintenant au moins 200 m. Le 29 novembre, un stationnement de 2 h 44 était devenu un trajet de 0,02 km. Les journées déjà enregistrées se corrigent avec le bouton ↻.
- - **Contrôler le tracking** dans un scénario : ses choix sont maintenant `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti`. Il proposait les modes du suivi (`Normal`, `Parking jour`…), et n'importe lequel arrêtait le suivi. Sauvegardez l'équipement après la mise à jour, puis vérifiez les scénarios qui utilisent cette action.
+ - **Coût de l'API** :
+   - l'encours estimé ne compte plus que pour son mois : il pouvait faire atteindre le seuil mensuel à tort ;
+   - le bandeau de la configuration passe en alerte dès que le seuil est atteint, et dit ce qui continue de fonctionner ;
+   - l'estimation du coût mensuel de la configuration était deux fois trop basse.
+ - **Jeton d'accès** : il n'est plus rafraîchi deux fois de suite quand la voiture dort.
+ - **Trajets** (Tracking) : un déplacement de moins de 200 m ne crée plus de faux trajet, et l'énergie ajoutée n'est plus négative quand le compteur de la voiture repart de 0. Les journées déjà enregistrées se corrigent avec le bouton ↻.
+ - **Scinder un trajet** : la distance est maintenant en vrais mètres, 800 m par défaut. Une valeur déjà enregistrée est convertie : les trajets sont scindés comme avant.
+ - **Contrôler le tracking** dans un scénario : ses choix sont maintenant `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti` ; avant, n'importe quel choix arrêtait le suivi. Sauvegardez l'équipement après la mise à jour, puis vérifiez vos scénarios.
+ - **Configuration du plugin** : période du SOMMEIL NUIT affichée correctement, dates du jeton dans la langue de Jeedom, textes d'aide corrigés et traduits (déconnexion, consolidation des données, suivi arrêté, mise en veille).
 
 <a name="v3.5.0-beta.174.350"></a>
 
