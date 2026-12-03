@@ -527,11 +527,14 @@ Chaque plage est affichée sous forme de carte, et son lieu apparaît sur la car
 - déplacer son marqueur sur la carte pour changer le lieu où elle s'applique ;
 - la supprimer (après confirmation).
 
-Les boutons **+ Recharge** et **+ Préconditionnement** ajoutent une nouvelle plage.
+Le bouton **+ Ajouter**, à droite de chaque titre, ajoute une nouvelle plage.
 
 > **Note**
 >
-> Les plages sont lues et écrites directement dans la voiture : elle doit être en ligne. Le plugin le vérifie avant de rechercher les plages programmées.
+> Les plages sont écrites directement dans la voiture : pour les modifier, elle doit être en ligne.
+>
+> - Voiture endormie ou hors ligne : la fenêtre affiche les dernières plages relevées par le suivi d'autonomie, avec leur date, sans pouvoir les modifier. Le bouton **Réveiller pour modifier** réveille la voiture puis les rend modifiables. Ce réveil est payant : mieux vaut réveiller la voiture en ouvrant l'app Tesla, puis rouvrir la fenêtre.
+> - Voiture en ligne : si le suivi d'autonomie l'a relevée il y a moins de 2 minutes, la fenêtre reprend ce relevé ; sinon elle fait un relevé (payant).
 
 
 # Scénarios {#scenarios}

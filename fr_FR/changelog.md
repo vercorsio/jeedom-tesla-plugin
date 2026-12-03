@@ -2,6 +2,10 @@
 
 # 3.5.0-beta.XXX.YYY
 
+### Améliorations
+
+ - **Planifier** : voiture endormie ou hors ligne, la fenêtre affiche maintenant les dernières planifications relevées par le suivi, avec leur date, au lieu d'une fenêtre vide. Le bouton **Réveiller pour modifier** les rend modifiables. Voiture en ligne, l'ouverture de la fenêtre reprend le relevé du suivi s'il a moins de 2 minutes, sans nouveau relevé payant.
+
 ### Correctifs
 
  - **Configuration du plugin, Suivi d'autonomie** :
