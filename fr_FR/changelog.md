@@ -12,6 +12,7 @@
    - un échec d'enregistrement ou de suppression affiche sa raison, et n'est plus pris pour un succès ;
    - la fenêtre est traduite dans les langues de Jeedom.
  - **Aide et Dépannage** : textes revus et corrigés. Le Dépannage explique maintenant le seuil mensuel atteint, une commande refusée, une voiture qui reste éveillée au parking et des planifications non modifiables ; la fiche sur l'usage CPU disparaît (le démon est déjà relancé toutes les 4 h).
+ - **Fleet API** : les graphiques passent de Highcharts (fourni par Jeedom, sous licence payante pour un usage commercial) à Apache ECharts, comme le Tracking. Les mois et les montants suivent la langue de Jeedom (« décembre 2026 », « 0,42 € »). Le graphique d'une journée affiche son coût cumulé avec 2 décimales, sans le seuil mensuel qui l'écrasait, et ne masque plus les heures d'un autre mois que le mois en cours. L'encours d'un mois passé n'est plus affiché.
 
 ### Correctifs
 
