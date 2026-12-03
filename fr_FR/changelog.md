@@ -10,9 +10,10 @@
    - les textes d'aide sont corrigés : quand le suivi est arrêté, la synchronisation horaire interroge encore la voiture ; espacer les appels au parking ne la fait pas passer en veille plus tôt ; le suivi ne réveille pas la voiture, seules les commandes du plugin le font.
  - **Configuration du plugin, Paramétrage** :
    - l'**encours estimé** ne compte plus que pour son mois : il s'ajoutait au coût de tous les mois, et pouvait faire atteindre le seuil mensuel à tort. Les appels du jour de l'encours enregistrés avant son heure sont maintenant ignorés aussi ;
-   - l'**estimation du coût mensuel** sous « Activer le tracking » était deux fois trop basse (1 $ les 500 appels) et comptait 10 appels par heure à l'arrêt : elle compte maintenant environ 35 appels par jour à l'arrêt ;
-   - les textes sont corrigés et traduits : le « Coût mensuel » est le seuil du plugin, pas une limite chez Tesla, et le crédit mensuel de Tesla est de 10 $.
+   - l'**estimation du coût mensuel** sous « Activer le tracking » était deux fois trop basse (1 € les 500 appels) et comptait 10 appels par heure à l'arrêt : elle compte maintenant environ 35 appels par jour à l'arrêt ;
+   - les textes sont corrigés et traduits : le « Coût mensuel » est le seuil du plugin, pas une limite chez Tesla.
  - **Configuration du plugin, Connexion** :
+   - le bandeau du coût de l'API passe en alerte dès que le seuil mensuel est atteint (c'est là que le plugin bloque), affiche les montants dans la langue de Jeedom, et explique ce qui se passe : le suivi de l'état continue, sans relevé payant ni commande (il annonçait à tort un démon arrêté) ;
    - le jeton d'accès n'est plus rafraîchi deux fois de suite quand il expire pendant que la voiture dort ;
    - les dates d'expiration et de rafraîchissement du jeton s'affichent dans la langue de Jeedom, et les intitulés des jetons sont clarifiés ;
    - les textes sont corrigés et traduits : la déconnexion efface les jetons du plugin mais ne les révoque pas chez Tesla (supprimez l'application tierce sur tesla.com), et la consolidation des données corrige les indicateurs des parkings et des trajets, elle ne supprime rien.
