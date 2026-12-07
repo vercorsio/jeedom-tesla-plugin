@@ -1,185 +1,78 @@
-<a name="v3.5.0-beta.XXX.YYY"></a>
+<a name="v3.5.0"></a>
 
-# 3.5.0-beta.XXX.YYY
+# 3.5.0 (2026-12-07)
 
-### Correctifs
-
- - **Départ après la mise en veille** : le suivi démarre moins de 3 minutes après le réveil de la voiture, au lieu de 15. Un trajet de moins de 15 minutes, commencé voiture endormie, n'était pas enregistré.
- - **Redémarrage du démon** : le bouton (Re)Démarrer ne relance plus le suivi deux fois de suite (deux relevés payants). La configuration du plugin ne le relance plus que si l'intervalle de relevé en conduite a changé.
-
-<a name="v3.5.0-beta.186.350"></a>
-
-# 3.5.0-beta.186.350
-
-### Améliorations
-
- - **Planifier** :
-   - voiture endormie ou hors ligne, la fenêtre affiche les dernières planifications connues, avec leur date, au lieu d'une fenêtre vide. **Réveiller pour modifier** les rend modifiables ;
-   - à l'ouverture, plus de relevé payant si le suivi vient de relever la voiture ;
-   - avec plusieurs voitures, un bouton **+ Ajouter** par voiture (tout allait à la première) ;
-   - carte centrée sur la voiture, nouvelles plages à 7h00 (recharge) et 7h30 (préconditionnement), erreurs d'enregistrement affichées, fenêtre traduite.
- - **Fleet API** : graphiques sur Apache ECharts, comme le Tracking. Mois et montants dans la langue de Jeedom, graphique d'une journée lisible.
- - **Aide et Dépannage** : textes revus, et nouvelles fiches : seuil mensuel atteint, commande refusée, voiture qui reste éveillée au parking, planifications non modifiables.
-
-### Correctifs
-
- - **Coût de l'API** :
-   - l'encours estimé ne compte plus que pour son mois : il pouvait faire atteindre le seuil mensuel à tort ;
-   - le bandeau de la configuration passe en alerte dès que le seuil est atteint, et dit ce qui continue de fonctionner ;
-   - l'estimation du coût mensuel de la configuration était deux fois trop basse.
- - **Jeton d'accès** : il n'est plus rafraîchi deux fois de suite quand la voiture dort.
- - **Trajets** (Tracking) : un déplacement de moins de 200 m ne crée plus de faux trajet, et l'énergie ajoutée n'est plus négative quand le compteur de la voiture repart de 0. Les journées déjà enregistrées se corrigent avec le bouton ↻.
- - **Scinder un trajet** : la distance est maintenant en vrais mètres, 800 m par défaut. Une valeur déjà enregistrée est convertie : les trajets sont scindés comme avant.
- - **Contrôler le tracking** dans un scénario : ses choix sont maintenant `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti` ; avant, n'importe quel choix arrêtait le suivi. Sauvegardez l'équipement après la mise à jour, puis vérifiez vos scénarios.
- - **Configuration du plugin** : période du SOMMEIL NUIT affichée correctement, dates du jeton dans la langue de Jeedom, textes d'aide corrigés et traduits (déconnexion, consolidation des données, suivi arrêté, mise en veille).
-
-<a name="v3.5.0-beta.174.350"></a>
-
-# 3.5.0-beta.174.350
-
-### Nouveautés
-
- - **Nouvelles commandes** (masquées par défaut, à afficher selon vos besoins) :
-   - **Dégivrage**, comme le bouton de l'application Tesla, pour les départs d'hiver. Merci à @dcat pour la suggestion !
-   - **Mode Chien / Camping** et **protection contre la surchauffe** de l'habitacle (mode et seuil), pour les scénarios d'été ;
-   - **sièges ventilés** (voitures équipées, climatisation allumée) ;
-   - **HomeLink** : ouvrir le portail ou le garage programmé dans la voiture ;
-   - **Envoyer une destination** au GPS de la voiture (adresse ou lien de partage) ;
-   - **son de localisation**, **média** et **volume**, **mode invité**, **mise à jour logicielle** (dans 2 minutes, cette nuit à 3h, ou annuler).
- - **Alertes récentes** : nouveau bouton sur la page de la voiture, à côté des notes de mise à jour (textes de Tesla, en anglais).
- - **Superchargeurs** (Tracking) : une recharge au Superchargeur affiche ce qui a vraiment été payé, lu dans l'historique Tesla, ou sa valeur marquée « crédits » ou « gratuit ». Son infobulle détaille la session (kWh facturés, tarif, heures, frais d'occupation), le prix aux 100 km s'affiche à côté de la vitesse de recharge, et les administrateurs peuvent télécharger la facture.
- - **Dénivelé des trajets** (Tracking) : `↗ 87 m ↘ 88 m` sous chaque trajet, une colonne **Dénivelé** dans la vue **Détails**, et en conduite, l'écran de statistiques donne le dénivelé depuis le départ et l'altitude actuelle.
- - **Recalculer la journée** (Tracking) : bouton ↻ à côté de **Détails**, pour reconstruire les étapes du jour affiché à partir de son fichier de suivi.
-
-### Améliorations
-
- - **Moins de requêtes payantes** à l'API Tesla :
-   - voiture garée, ses réveils spontanés (toutes les heures) ne déclenchent plus de relevé quand rien n'a changé : environ la moitié des requêtes en moins sur la voiture de test ;
-   - une commande n'est plus encadrée de deux relevés payants : le plugin utilise l'état connu (de moins de 2 minutes) et affiche directement le résultat.
- - **Feuille de route** (Tracking) :
-   - un clic sur une étape zoome le graphique et centre la carte ; un deuxième clic, un clic sur une autre étape ou le bouton **Journée** annule. Le survol ne sélectionne plus rien ;
-   - le trajet ou la recharge en cours apparaît dès sa première minute ;
-   - l'énergie d'une recharge est celle facturée ou mesurée par la voiture, plus l'estimation tirée de l'autonomie (environ 10 % de trop) ;
-   - affichage adapté à l'écran de la Model S.
- - **Graphique** (Tracking) : en conduite, choix de la période suivie (**10 min**, **30 min**, **Trajet**, **Journée**) ; axes de droite qui ne se chevauchent plus, altitude sur une échelle adaptée à la journée ; légende et nombres plus lisibles, y compris en thème sombre.
- - **Fenêtre Recharges** (configuration du plugin) : montant **payé** et **valeur des recharges gratuites** (Superchargeur illimité, crédits) distingués, frais d'occupation indiqués, nombres à la française, puissance en kW, thème sombre, filtres appliqués dès qu'on les change.
- - **Estimer** (recharge) : quand la voiture charge déjà, l'heure de début est estimée tout de suite, sans la charge de 2 minutes.
- - **Seuil atteint** (Tracking) : l'indicateur passe à l'orange et son survol donne le coût estimé et la date de reprise.
-
-### Correctifs
-
- - **Volant et sièges chauffants** : chaque commande chauffe enfin le bon siège, et le volant s'allume de nouveau. Merci à @dcat d'avoir signalé et analysé le problème !
- - **Équipements de la voiture** : le toit ouvrant, la sentinelle et la 3ᵉ rangée sont de nouveau détectés (ils ne l'étaient plus depuis la 3.3.12). **Pour retrouver les commandes manquantes**, sauvegardez l'équipement après la première lecture des données qui suit la mise à jour.
- - **Câble de recharge** : **Info cable connecté** indique de nouveau 1 ou 0 ; l'état du loquet passe dans la nouvelle info **Info loquet de recharge**. **Attention** : un scénario qui comparait **Info cable connecté** à `Engaged` doit utiliser **Info loquet de recharge**.
- - **Données de la voiture** : une valeur absente (voiture qui s'endort) ne passe plus à 0 (**Info verrouillage** n'indique plus une voiture déverrouillée à tort) ; vraie heure de début d'une recharge programmée ; **Info température habitacle** toujours en °C.
- - **Titre du widget** : « Stationnée » pour une voiture garée (au lieu de « Conduite ») ; « Mise à jour logicielle en cours » seulement pendant l'installation.
- - **Fenêtres et toit ouvrant** : la fermeture des fenêtres n'est plus refusée (position envoyée trop loin de la voiture), et `Permuter` ferme de nouveau le toit.
- - **Seuil mensuel atteint** : plus de tentatives payantes en boucle ; les réveils et mises en veille restent suivis gratuitement, et le suivi reprend seul sous le seuil.
- - **Étapes de la feuille de route** (Tracking) : une recharge au Superchargeur branchée dès l'arrivée, une recharge programmée la nuit ou une recharge suivie d'un départ non vu apparaissent de nouveau ; les Superchargeurs sont reconnus même sans « Supercharger » dans leur adresse. Les journées déjà enregistrées se corrigent avec le bouton ↻.
- - **Tracking** : la courbe de distance ne retombe plus à 0 en rouvrant le Tracking pendant un trajet, le temps de recharge restant ne s'affiche plus « NaN », les boutons de la barre du bas ne se chevauchent plus sur l'écran de la Model S, et le panneau des statistiques en direct, une fois déplacé, reste en place avec sa bordure quand on ferme celui de la journée.
- - **Fenêtre Recharges** : énergie par pays dans la bonne unité (MWh) et tarif moyen pondéré par l'énergie.
-
-<a name="v3.5.0-beta.139.332"></a>
-
-# 3.5.0-beta.139.332
-
-Une grosse version, consacrée à la solidité du plugin et de son **Tracking**. Leur code a été entièrement passé en revue, avec l'appui de Claude, l'IA d'Anthropic : performance, sécurité et facilité d'utilisation. Les tests automatiques couvrent désormais la sécurité, la base de données, le calcul des trajets et des parkings, et chaque correction touchant à vos données a été vérifiée sur une vraie installation. Elle corrige aussi plusieurs failles de sécurité : **nous vous conseillons de l'installer**.
-
-> **À faire si plusieurs personnes ont un compte sur votre Jeedom** : par précaution, régénérez la clé API de Jeedom et celle du plugin Tesla (Réglages → Système → Configuration → API). Les versions précédentes les envoyaient au navigateur de tout utilisateur connecté (voir Sécurité ci-dessous).
+Une grosse version, consacrée à la solidité du plugin et de son **Tracking**. Leur code a été entièrement passé en revue, avec l'appui de Claude, l'IA d'Anthropic, et les tests automatiques couvrent désormais la sécurité, la base de données et le calcul des trajets. Elle corrige aussi plusieurs failles de sécurité : **nous vous conseillons de l'installer**.
 
 **En bref**
 
- - ⛰️ **L'altitude de vos trajets** s'affiche dans le graphique, en direct pendant la conduite.
- - 🗺️ **Cartes et adresses sans aucune clé à saisir**, et un nouveau fond de carte **Épuré**.
- - ⚡ **Un Tracking en temps réel**, plus rapide, et plus léger pour votre box.
- - 💶 **Une facture Tesla allégée** : moins d'appels payants quand la voiture se réveille seule au parking, et des recharges repérées gratuitement.
  - 🔒 **Plusieurs failles de sécurité corrigées.**
- - ✅ **Des trajets plus justes** : fini les faux trajets de quelques mètres et les tracés qui dérivent.
+ - 💶 **Une facture Tesla allégée** : environ moitié moins de requêtes payantes au parking, et des recharges repérées gratuitement.
+ - ⛰️ **L'altitude et le dénivelé de vos trajets**, en direct pendant la conduite.
+ - ⚡ **Superchargeurs** : le montant vraiment payé, et la facture.
+ - 🎛️ **De nouvelles commandes** : dégivrage, mode Chien / Camping, HomeLink, destination GPS…
+ - 🗺️ **Cartes et adresses sans aucune clé à saisir.**
+ - 📈 **Un Tracking en temps réel**, plus rapide et plus lisible.
+ - ✅ **Des trajets et des recharges plus justes.**
+
+### À faire après la mise à jour
+
+ - **Si plusieurs personnes ont un compte sur votre Jeedom** : régénérez la clé API de Jeedom et celle du plugin Tesla (Réglages → Système → Configuration → API). Les versions précédentes les envoyaient au navigateur de tout utilisateur connecté.
+ - **Sauvegardez chaque équipement** après la première lecture des données : les commandes du toit ouvrant, de la sentinelle et de la 3ᵉ rangée réapparaissent, et **Contrôler le tracking** reçoit ses nouveaux choix.
+ - **Vérifiez vos scénarios** :
+   - **Info cable connecté** indique de nouveau 1 ou 0 : un scénario qui le comparait à `Engaged` doit utiliser la nouvelle info **Info loquet de recharge** ;
+   - **Contrôler le tracking** propose `Arrêter`, `Démarrer`, `Suivi rapide` et `Suivi ralenti` ; avant, n'importe quel choix arrêtait le suivi.
+ - **Journées déjà enregistrées** : le bouton ↻ du Tracking (à côté de **Détails**) les recalcule avec les corrections de cette version.
 
 ### Nouveautés
 
- - **L'altitude de vos trajets** : le graphique de la journée trace une courbe d'**altitude** pendant les trajets, sur son propre axe en mètres, et la met à jour en direct pendant que vous roulez. Tesla ne fournit pas l'altitude : le plugin la calcule à partir de la position de la voiture, avec un modèle de terrain mondial gratuit (environ 30 m de précision au sol), téléchargé par morceaux selon vos trajets et gardé en cache sur votre Jeedom (20 Mo au plus). Vos anciens trajets reçoivent aussi leur altitude quand leur journée est recalculée.
+ - **Nouvelles commandes** (masquées par défaut, à afficher selon vos besoins) : **dégivrage**, **mode Chien / Camping** et **protection contre la surchauffe** de l'habitacle, **sièges ventilés**, **HomeLink** (portail ou garage), **envoyer une destination** au GPS, son de localisation, média et volume, mode invité, mise à jour logicielle. Merci à @dcat pour la suggestion du dégivrage !
+ - **Altitude et dénivelé** (Tracking) : une courbe d'altitude dans le graphique, mise à jour en direct pendant la conduite, et le dénivelé de chaque trajet (`↗ 87 m ↘ 88 m`). Tesla ne fournit pas l'altitude : le plugin la calcule à partir de la position de la voiture, avec un modèle de terrain mondial gratuit gardé en cache sur votre Jeedom (20 Mo au plus).
+ - **Superchargeurs** (Tracking) : une recharge affiche ce qui a vraiment été payé, lu dans l'historique Tesla (ou « crédits », « gratuit »), le détail de la session (kWh facturés, tarif, frais d'occupation) et le prix aux 100 km. Les administrateurs peuvent télécharger la facture.
+ - **Cartes et adresses sans clé** : les cartes utilisent OpenFreeMap et les adresses OpenStreetMap, sans rien à configurer, avec un nouveau fond **Épuré**. Votre clé MapTiler devient facultative : elle ajoute la vue **Satellite** et des adresses plus précises. Voir [Carte et affichage](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#parametres-carte).
+ - **Alertes récentes** de la voiture : nouveau bouton sur sa page, à côté des notes de mise à jour.
+ - **Recalculer la journée** (Tracking) : bouton ↻ à côté de **Détails**.
 
 ### Améliorations
 
-#### Tracking : en direct et plus rapide
- - **En direct** : dès que le plugin enregistre un point, le Tracking le sait et s'actualise environ une seconde plus tard. Il n'a plus besoin d'interroger Jeedom en continu : votre box souffle quand la page reste ouverte.
- - **Moins de requêtes** : à l'ouverture, les trajets du jour sont chargés deux fois moins souvent et les points du graphique une seule fois au lieu de quatre. Le coût mensuel est relu au plus une fois par minute.
- - **Une journée calculée environ trois fois plus vite**, surtout sur Raspberry Pi : les parkings sont lus une seule fois, les trajets enregistrés avec deux fois moins d'accès à la base, et le grand ménage de la base ne se fait plus qu'une fois par jour.
- - **Une carte qui ne s'essouffle plus** quand la page reste ouverte longtemps : chaque rafraîchissement libère les tracés précédents.
- - **Après une mise à jour du plugin**, la nouvelle version de la page s'affiche tout de suite, sans page blanche ni cache à vider, et elle s'ouvre plus vite.
-
-#### Tracking : plus agréable
- - **Carte** : nouveau fond **Épuré**, plus sobre, qui fait ressortir vos trajets et vos parkings, en clair comme en sombre. Le fond choisi suit le changement de thème, et les cercles de vos favoris restent affichés quand vous changez de fond.
- - **Carte** : les fenêtres d'un trajet et d'un parking ont la même présentation. Les dates des derniers passages ne chevauchent plus le texte, et un lieu trop long est coupé proprement par « … ».
- - **Zoom à la souris sur le graphique** : cliquez et faites glisser sur une période pour zoomer dessus, double-cliquez pour revenir à la journée entière.
- - **Graphique de la journée** : nouveau moteur, libre (Apache ECharts). Vous retrouvez les mêmes courbes, les heures sont lisibles en thème sombre, et un clic sur un trajet de la frise zoome de nouveau dessus.
- - **Barre du bas** : chaque bouton montre clairement si son panneau est affiché ou masqué, et son infobulle dit ce qu'il fait (« Masquer la carte »…). Si vous masquez tout, un écran présente les panneaux et propose **Tout afficher**. Les panneaux « Suivi » et « Trajets » s'appellent désormais « Graphique » et « Feuille de route ».
- - **Statistiques** : le panneau s'ouvre comme un tiroir, au-dessus de la barre du bas, sans la chevaucher.
- - **Lisibilité** : « Détails » est de nouveau lisible en thème sombre ; le nom de la voiture, le titre de la feuille de route et la durée entre deux trajets sont plus contrastés, et les icônes des trajets plus grandes.
- - **Un Tracking qui parle mieux français** :
-   - « Ext. / Int. » au lieu de « OUT / IN », et « À l'arrêt », « Énergie », « Évolution » avec leur accent ;
-   - « Consommation » au lieu de « Energie » pour la consommation moyenne (Wh/km) et sa courbe, « Gains/Pertes (%) » au lieu de « Efficiency » ;
-   - une vitesse de recharge précédée d'un « + » (« +35,6 km/h »), pour ne pas la confondre avec une vitesse de conduite ;
-   - des adresses en typographie française (« 528 route des Alpes ») et des dates abrégées partout de la même façon (« le 17 nov. à 17:56 », « lun. 16 nov. 2026 ») ;
-   - des températures sans décimale (« 9 °C »).
- - **Composants à jour** (Angular 22, MapLibre 6) : la faille critique de l'ancienne version de MapLibre est corrigée, et le Tracking ne dépend plus d'aucun composant présentant une vulnérabilité connue.
-
-#### Plugin
- - **Cartes et adresses sans clé** : les cartes utilisent OpenFreeMap et les adresses de vos parkings viennent d'OpenStreetMap, gratuitement et sans rien à configurer. Jusqu'ici, chaque installation recevait l'une de quelques clés Jawg et MapTiler partagées, réécrites à chaque mise à jour, et la carte restait vide sans clé. Votre propre clé MapTiler devient facultative : elle ajoute la vue **Satellite** et des adresses plus précises (avec le numéro dans la rue). À la mise à jour, une ancienne clé partagée est retirée ; votre clé personnelle, elle, est conservée. Voir [Carte et affichage](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#parametres-carte).
- - **Moins d'appels payants quand la voiture se réveille seule au parking** : beaucoup de voitures sortent de veille d'elles-mêmes, certaines toutes les heures. Si la voiture est toujours garée à son réveil, le suivi ne l'interroge plus que toutes les 3 minutes au lieu de toutes les 60 secondes pendant l'attente au parking : environ 4 appels par réveil au lieu de 10. Un départ est vu au plus 3 minutes après. Voir [Modes et consommation](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#tracking-modes).
- - **Recharges repérées en moins d'une minute, gratuitement** : au parking, le suivi consulte chaque minute les données en cache de Tesla, gratuites et qui ne réveillent jamais la voiture. Dès que vous branchez ou débranchez le câble, ou qu'une recharge démarre ou s'arrête, il interroge aussitôt la voiture. Jusqu'ici, un début de recharge pouvait n'être vu que 15 minutes plus tard (30 la nuit). Une porte ouverte ou un déverrouillage ont le même effet, mais seulement quand la voiture prévient Tesla, ce qu'elle ne fait pas toujours tout de suite : un départ n'est donc pas forcément vu plus tôt. Voir [Modes et consommation](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#tracking-modes).
- - **Redémarrage périodique du démon** (toutes les 4 heures) : c'est désormais le plugin qui s'en charge. Ouvrir le Tracking ne redémarre plus le démon, et ne réactive plus la gestion automatique si vous l'aviez désactivée.
- - **Des sauvegardes Jeedom plus légères** : elles n'emportent plus le cache de l'altitude, ni le serveur proxy compilé pour votre box (13,7 Mo, propre à son architecture et réinstallé automatiquement avec les dépendances après une restauration), ni les fichiers temporaires du proxy et de l'installation. Votre historique de suivi, le cache des adresses et la clé privée de l'appairage restent bien sauvegardés.
- - **Moins de travail pour la box** pendant la conduite et les recharges : les droits du fichier de suivi ne sont plus réglés à chaque point enregistré, seulement à la création du fichier du jour.
+ - **Moins de requêtes payantes** à l'API Tesla (voir [Modes et consommation](https://vercorsio.github.io/jeedom-tesla-plugin/fr_FR/#tracking-modes)) :
+   - au parking, le suivi lit chaque minute les données en cache de Tesla, gratuites : un branchement ou une recharge est vu en moins d'une minute, au lieu de 15 (30 la nuit) ;
+   - les réveils spontanés de la voiture garée (souvent toutes les heures) ne déclenchent plus de relevé quand rien n'a changé ;
+   - une commande n'est plus encadrée de deux relevés payants, et la fenêtre **Planifier** réutilise un relevé récent ;
+   - plus de requêtes en double au réveil ou au départ d'un trajet.
+ - **Un Tracking en direct et plus rapide** : il s'actualise environ une seconde après chaque relevé, sans interroger Jeedom en continu ; une journée se calcule environ trois fois plus vite ; après une mise à jour, la nouvelle version s'affiche tout de suite.
+ - **Graphique** (Tracking) : nouveau moteur libre (Apache ECharts), zoom à la souris, période suivie en conduite (**10 min**, **30 min**, **Trajet**, **Journée**), lisible en thème sombre.
+ - **Feuille de route** (Tracking) : un clic sur une étape zoome le graphique et centre la carte ; le trajet ou la recharge en cours apparaît dès sa première minute ; l'énergie d'une recharge est celle facturée ou mesurée par la voiture.
+ - **Interface du Tracking** : barre du bas plus claire (panneaux « Graphique » et « Feuille de route »), statistiques en tiroir, meilleurs contrastes, textes en bon français, affichage adapté à l'écran de la Model S.
+ - **Planifier** : voiture endormie, les dernières planifications connues s'affichent, et **Réveiller pour modifier** les rend modifiables ; un bouton **+ Ajouter** par voiture ; erreurs d'enregistrement affichées.
+ - **Fenêtres Recharges et Fleet API** : graphiques sur Apache ECharts, montant **payé** et **valeur des recharges gratuites** distingués, frais d'occupation, nombres et mois dans la langue de Jeedom.
+ - **Aide et Dépannage** : textes revus, et nouvelles fiches (seuil mensuel atteint, commande refusée, voiture qui reste éveillée au parking, planifications non modifiables).
+ - **Une box moins sollicitée** : sauvegardes Jeedom plus légères (sans le cache de l'altitude ni le proxy compilé), logs sans les réponses de Tesla, grand ménage de la base une fois par jour.
+ - **Composants à jour** (Angular 22, MapLibre 6) : le Tracking ne dépend plus d'aucun composant présentant une vulnérabilité connue.
 
 ### Correctifs
 
-#### Sécurité
- - **Clés API** : la page **Tracking** n'envoie plus aucune clé API au navigateur. Les clés de Jeedom et du plugin y étaient conservées pour tout utilisateur connecté, même aux droits limités, et donnaient accès à l'API de Jeedom. Le Tracking utilise désormais votre session Jeedom (voir l'encadré plus haut).
- - **Serveur proxy** : son port est vérifié avant chaque démarrage, arrêt ou contrôle (un nombre entre 400 et 65535, sinon 4443). Un utilisateur connecté pouvait jusqu'ici faire exécuter des commandes sur la box avec les droits administrateur du système.
- - **Base de données** : les paramètres de la liste des parkings et des derniers passages ne peuvent plus modifier la requête envoyée à la base. Un utilisateur connecté pouvait lire d'autres tables de Jeedom, dont les jetons Tesla du plugin.
- - **API Tesla** : les pages du plugin ne peuvent plus appeler que les six services dont elles ont besoin, et non plus n'importe quel service de votre compte Tesla, y compris les services facturés.
- - **Droits** : seuls les administrateurs peuvent modifier la configuration du plugin, la connexion au compte Tesla, les clés et le proxy, ajouter ou supprimer des véhicules et gérer les plannings. Les autres utilisateurs gardent le **Tracking**, sans l'écran de ses logs.
- - **Adresses web** : une action qui modifie quelque chose (mode de suivi, parkings, rafraîchissement forcé…) ne peut plus être déclenchée par une simple adresse web.
- - **Page des plannings** : le nom d'un parking favori s'affiche comme du simple texte. Un nom contenant du code HTML pouvait s'exécuter dans la page de l'administrateur.
- - **Logs** : les réponses des serveurs Tesla ne sont plus écrites dans les logs de Jeedom. Chaque appel, y compris la vérification de l'état toutes les minutes, y laissait la position de la voiture et vos plannings de recharge avec leurs adresses : plusieurs Mo, réécrits en permanence sur la carte SD. Seules les erreurs sont encore notées, avec un court extrait.
-
-#### Trajets, parkings et base de données
- - **Fini les faux trajets** : une veille n'apparaît plus comme un long trajet de quelques mètres (par exemple 99 minutes pour 30 m). Après un redémarrage du suivi, la mise en veille de la voiture passait inaperçue, et quelques mètres de manœuvre pendant la veille transformaient toute la période en trajet. De même, une voiture qui sortait de veille en roulant déjà comptait toute sa veille comme un trajet. Une journée déjà calculée est corrigée quand elle est recalculée.
- - **Des tracés et des courbes fidèles** : de petites erreurs d'arrondi s'additionnaient le long des trajets (jusqu'à 100 m d'écart sur la carte, plusieurs kilomètres d'autonomie sur une journée). Sur les box 32 bits, un grand écart d'odomètre était aussi mal enregistré. Les trajets sont corrigés quand ils sont recalculés.
- - **Changement d'heure** : consultée en hiver, une journée d'été s'affichait au jour précédent (le 7 octobre devenait le 6), avec des heures de trajet décalées d'une heure.
- - **Parkings qui se chevauchent** : un parking inclus dans un autre l'emporte toujours (« Maison » dans « Mon département »). Quand deux cercles se recouvrent en partie, le parking que vous avez personnalisé (favori, nommé, lieu de recharge) passe avant une adresse trouvée automatiquement, puis vient le plus proche. Un grand cercle (plus d'une dizaine de kilomètres) est reconnu sur toute sa surface.
- - **Enregistrement des parkings** : un tarif supérieur à 9,999 (couronnes tchèques, forints…), une adresse de plus de 80 caractères ou un emoji dans le nom empêchaient d'enregistrer. Place désormais aux tarifs jusqu'à 9 999,9999, aux textes jusqu'à 255 caractères et aux emojis 🏠.
- - **Adresse introuvable** (service indisponible ou saturé) : les trajets du jour s'affichent quand même, sans parking vide d'adresse, et la page n'attend plus jusqu'à 8 secondes.
- - **Nettoyage de la base** : les points inutiles sont de nouveau supprimés (ils s'accumulaient), et les parkings que vous avez modifiés ne sont plus jamais supprimés, même sans trajet.
- - **Mise à jour du plugin** : toutes les évolutions de la base s'appliquent de nouveau (elles se bloquaient dès la deuxième mise à jour), et les index et clés en double sont supprimés.
- - **Historique des recharges** : une recharge gratuite s'enregistre (montant à zéro), et un « | » dans le nom d'une station ne fait plus redemander tout l'historique à Tesla.
-
-#### Affichage du Tracking
- - **Safari** (iPhone, iPad, Mac) : les statistiques du jour se mettent à jour, et les dates des rapports s'affichent et se trient correctement.
- - **Démarrage** : la page démarre même si les préférences du navigateur sont illisibles ou bloquées (navigation privée) ; elles reprennent alors leurs valeurs par défaut.
- - **Données incomplètes** (voiture endormie, réponse partielle de Tesla) : la barre du haut et le panneau « en cours » affichent ce qui est disponible au lieu de planter. Et 0 °C s'affiche de nouveau, au lieu de « - - ».
- - **Barre du haut** : plus de « undefined » dans les durées (« 3 min » au lieu de « 3 min undefined s »), ni quand aucune mise à jour logicielle n'est en attente.
- - **Graphique** : plus de fausse zone noire (veille) à minuit.
- - **Carte** :
-   - elle réapparaît quand on la réaffiche à côté du graphique ;
-   - les parkings ne disparaissent plus après un changement de thème ;
-   - afficher un jour passé pendant que la voiture roule ne bloque plus la carte ;
-   - un trajet dont le parking de départ a été supprimé ne provoque plus d'erreur ;
-   - choisir un parking après avoir centré la carte sur un favori ne provoque plus d'erreur.
- - **Rapports mensuel et annuel** : la ligne « Total » retrouve la vraie répartition du « Temps passé » et la vraie consommation moyenne (le rapport annuel affichait par exemple 2 161 Wh/km au lieu de 232). Les jours de janvier à septembre sans statistiques réapparaissent dans le rapport mensuel.
-
-#### Plugin
- - **Connexion à Tesla** :
-   - le jeton d'accès est de nouveau renouvelé à temps. Le renouvellement prévu 5 minutes avant l'expiration le jugeait encore valide et ne faisait rien : le jeton expirait, et la requête suivante échouait (« Impossible de récupérer l'état de la voiture ») ;
-   - une requête qui échoue (voiture injoignable, serveur Tesla indisponible, jeton expiré) est de nouveau retentée correctement. Les nouvelles tentatives partaient sous une mauvaise forme : elles échouaient (« The requested resource does not exist ») et pouvaient aller jusqu'à déconnecter le plugin de votre compte Tesla ;
-   - « Le jeton d'accès a été rafraichi » n'apparaît plus dans le log quand rien n'a été renouvelé.
- - **Suivi** : au réveil de la voiture et à chaque début ou fin de trajet, les données ne sont plus demandées plusieurs fois de suite à Tesla (jusqu'à 4 requêtes payantes en 3 secondes au départ d'un trajet). Les points sont de nouveau enregistrés dans l'ordre, et le début d'un trajet n'est plus noté deux fois.
- - **Redémarrage périodique du démon** : il ne coupe plus le suivi pendant 5 minutes. Toutes les 4 heures, il croisait la vérification automatique des démons de Jeedom : le démon restait arrêté jusqu'à la vérification suivante, avec l'erreur « Vous devez attendre au moins 45 secondes entre deux lancements du démon » dans le log.
- - **Démon** : il ne s'arrête plus net quand le fichier de suivi du jour ne peut pas être ouvert. Le point est perdu, et une erreur l'explique dans le log.
- - **Plannings** : quand l'adresse est introuvable, les coordonnées s'affichent. Avec plusieurs Tesla, une voiture endormie n'empêche plus d'afficher les plannings des autres.
- - **Logs** : les messages « Relancer l'installation des dépendances » et « Le plugin n'est pas connecté » ne sont plus vides.
+ - **Sécurité** :
+   - la page **Tracking** n'envoie plus les clés API de Jeedom et du plugin au navigateur ;
+   - un utilisateur connecté ne peut plus faire exécuter de commandes sur la box (port du proxy) ni lire d'autres tables de Jeedom, dont les jetons Tesla (liste des parkings) ;
+   - les pages du plugin ne peuvent plus appeler que six services Tesla ; configuration, connexion, clés, véhicules et plannings sont réservés aux administrateurs ;
+   - une action qui modifie quelque chose ne peut plus être déclenchée par une simple adresse web, et le nom d'un parking s'affiche comme du simple texte ;
+   - les logs ne contiennent plus la position de la voiture ni vos plannings.
+ - **Connexion à Tesla** : le jeton d'accès est de nouveau renouvelé à temps, et une requête qui échoue est retentée correctement (elle pouvait déconnecter le plugin).
+ - **Commandes** : volant et sièges chauffants (chaque commande chauffe le bon siège), fermeture des fenêtres, `Permuter` du toit ouvrant. Merci à @dcat d'avoir signalé et analysé le problème !
+ - **Équipements de la voiture** : toit ouvrant, sentinelle et 3ᵉ rangée de nouveau détectés (ils ne l'étaient plus depuis la 3.3.12).
+ - **Données de la voiture** : une valeur absente ne passe plus à 0 (**Info verrouillage**), vraie heure de début d'une recharge programmée, **Info température habitacle** en °C, titre du widget juste (« Stationnée », « Mise à jour logicielle en cours »).
+ - **Coût de l'API** : une fois le seuil mensuel atteint, plus de tentatives payantes en boucle, et le suivi reprend seul sous le seuil ; l'estimation du coût mensuel n'est plus deux fois trop basse, et l'encours estimé ne compte plus que pour son mois.
+ - **Trajets et recharges** :
+   - plus de faux trajets (une veille ou une manœuvre de quelques mètres), ni de tracés qui dérivent ;
+   - les journées d'été s'affichent au bon jour en hiver ;
+   - les recharges manquantes réapparaissent (Superchargeur branché dès l'arrivée, recharge programmée la nuit), et l'énergie chargée avant le premier relevé compte dans la recharge ;
+   - la distance de **Scinder un trajet** est en vrais mètres (800 m par défaut, valeur existante convertie).
+ - **Parkings et base de données** : parkings qui se chevauchent, tarifs au-delà de 9,999, adresses longues et emojis, nettoyage de la base, évolutions de la base qui se bloquaient dès la deuxième mise à jour, historique des recharges (recharges gratuites, « | » dans le nom d'une station).
+ - **Démon** : le redémarrage toutes les 4 heures ne coupe plus le suivi pendant 5 minutes, le bouton (Re)Démarrer ne relance plus le suivi deux fois, et ouvrir le Tracking ne redémarre plus le démon.
+ - **Tracking** : Safari (statistiques, dates), voiture endormie sans plantage, 0 °C et durées sans « undefined », carte (réaffichage, changement de thème, jour passé), rapports mensuel et annuel (ligne « Total », consommation moyenne), temps de recharge restant sans « NaN ».
+ - **Fenêtre Recharges** : énergie par pays en MWh et tarif moyen pondéré par l'énergie.
+ - **Configuration du plugin** : période du SOMMEIL NUIT, dates du jeton dans la langue de Jeedom, textes d'aide corrigés et traduits.
 
 Merci à tous ceux qui utilisent le plugin et font remonter leurs remarques ! Un avis sur le market fait toujours plaisir : [⭐⭐⭐⭐⭐](https://market.jeedom.com/index.php?v=d&p=market_display&id=3486)
 
