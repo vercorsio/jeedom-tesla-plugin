@@ -5,6 +5,7 @@
 ### Correctifs
 
  - **Départ après la mise en veille** : le suivi démarre moins de 3 minutes après le réveil de la voiture, au lieu de 15. Un trajet de moins de 15 minutes, commencé voiture endormie, n'était pas enregistré.
+ - **Redémarrage du démon** : le bouton (Re)Démarrer ne relance plus le suivi deux fois de suite (deux relevés payants). La configuration du plugin ne le relance plus que si l'intervalle de relevé en conduite a changé.
 
 <a name="v3.5.0-beta.186.350"></a>
 
