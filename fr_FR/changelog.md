@@ -1,3 +1,11 @@
+<a name="v3.5.0-beta.XXX.YYY"></a>
+
+# 3.5.0-beta.XXX.YYY
+
+### Correctifs
+
+ - **Départ après la mise en veille** : le suivi démarre moins de 3 minutes après le réveil de la voiture, au lieu de 15. Un trajet de moins de 15 minutes, commencé voiture endormie, n'était pas enregistré.
+
 <a name="v3.5.0-beta.186.350"></a>
 
 # 3.5.0-beta.186.350
