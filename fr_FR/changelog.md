@@ -1,3 +1,10 @@
+<a name="v3.5.1"></a>
+
+# 3.5.1 (en cours)
+
+### Correctifs
+ - **Connexion au compte Tesla** : quand votre application a des champs d'application que vous n'avez pas encore accordés au plugin, la page d'autorisation de Tesla les propose désormais. Jusqu'ici, Tesla les ignorait sans rien dire : le plugin se connectait sans ces droits, et les appels qui en ont besoin échouaient ensuite (`Unauthorized missing scopes`). Si vous avez ajouté un champ d'application après avoir connecté le plugin, reconnectez-le.
+
 <a name="v3.5.0"></a>
 
 # 3.5.0 (2026-12-07)
