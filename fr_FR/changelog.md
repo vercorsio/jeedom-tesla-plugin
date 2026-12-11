@@ -2,6 +2,9 @@
 
 # 3.5.1 (en cours)
 
+### Nouveautés
+ - **Info alerte pression pneus** : une nouvelle commande info (masquée par défaut) indique l'alerte de pression des pneus de la voiture : `0` aucune, `1` alerte, `2` alerte sévère. Vous pouvez désormais être prévenu par un scénario, sans attendre de voir l'alerte dans la voiture. La commande apparaît après avoir sauvegardé l'équipement. Merci à @dcat pour la suggestion !
+
 ### Correctifs
  - **Connexion au compte Tesla** : quand votre application a des champs d'application que vous n'avez pas encore accordés au plugin, la page d'autorisation de Tesla les propose désormais. Jusqu'ici, Tesla les ignorait sans rien dire : le plugin se connectait sans ces droits, et les appels qui en ont besoin échouaient ensuite (`Unauthorized missing scopes`). Si vous avez ajouté un champ d'application après avoir connecté le plugin, reconnectez-le.
  - **Plugin Powerwall sur la même application Tesla** : connecter le plugin Powerwall ne déconnecte plus le plugin Tesla. Tesla remplaçait les droits accordés à l'application par ceux du dernier plugin connecté : quelques heures plus tard, le plugin Tesla perdait ses droits sur la voiture (`Unauthorized missing scopes`) et se déconnectait. Les deux plugins demandent désormais les mêmes champs d'application (voiture et *Energy*). Si vous utilisez les deux, reconnectez le plugin Tesla puis le plugin Powerwall.

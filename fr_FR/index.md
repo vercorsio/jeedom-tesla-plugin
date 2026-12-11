@@ -649,6 +649,7 @@ Les commandes marquées _(si équipé)_ ne sont créées que pour les véhicules
 | **Info fenêtres** | État des 4 fenêtres (avant conducteur, avant passager, arrière passager, arrière conducteur), une lettre par fenêtre : `F` fermée, `P` partiellement ouverte (entrouverte), `O` ouverte. Exemples : `FFFF` toutes fermées, `PPPP` toutes entrouvertes. _(si équipé)_ |
 | **Info toît ouvrant** | Pourcentage d'ouverture du toit panoramique. _(si équipé)_ |
 | **Info sentinelle** | Indique si le mode sentinelle est activé (1) ou non (0). _(si équipé)_ |
+| **Info alerte pression pneus** | Alerte de pression des pneus : `0` aucune, `1` alerte, `2` alerte sévère. Utilisez-la dans un scénario pour être prévenu (par exemple `> 0`). Commande masquée par défaut. |
 
 ### Logiciel
 

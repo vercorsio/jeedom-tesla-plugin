@@ -120,6 +120,7 @@ Commands  **info**
 | **Info frunk** | Tells whether the frunk is locked or not.
 | **Info trunk** | Tells whether the trunk is open or not.
 | **Info sunroof** | Tells whether the sunroof is open or not.
+| **Info tire pressure warning** | Tire pressure warning: `0` none, `1` warning, `2` severe warning. Use it in a scenario to be notified (for example `> 0`). Hidden by default.
 | **Info heure de départ de recharge** | Tells when the charging needs to start (`Hmm` format).
 | **Info heure de fin de recharge** | Tells when the charging shall end  (`Hmm` format).
 | **Odometer** | Provide value of odometer (km/miles).
