@@ -1,6 +1,6 @@
-<a name="v3.5.1"></a>
+<a name="v3.5.1-beta.198.350"></a>
 
-# 3.5.1 (en cours)
+# 3.5.1-beta.198.350 (2026-12-11)
 
 ### Nouveautés
  - **Info alerte pression pneus** : une nouvelle commande info (masquée par défaut) indique l'alerte de pression des pneus de la voiture : `0` aucune, `1` alerte, `2` alerte sévère. Vous pouvez désormais être prévenu par un scénario, sans attendre de voir l'alerte dans la voiture. La commande apparaît après avoir sauvegardé l'équipement. Merci à @dcat pour la suggestion !
